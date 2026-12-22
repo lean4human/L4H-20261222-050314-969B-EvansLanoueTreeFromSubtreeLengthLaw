@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the trees have exactly two leaves, reducedness forces a single edge; its unique length record identifies the edge length. Different leaf counts produce disjoint list lengths.",
+      "clause": "source-claim",
+      "conclusion": "The affirmative answer in Lean is the existence of an adjacency-preserving vertex bijection preserving the length of each edge, exactly weighted tree isomorphism.",
+      "definitions": "The law counts all permutations of leaf vertices producing a given entire ordered list of successive subtree lengths and divides by the number of permutations.",
+      "dependencies": "The exact Mathlib target compiled at trust zero with Lean 4.35.0, warnings as errors, and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Both trees are connected acyclic, have positive edge lengths, have at least two leaves, and have no degree-two vertices. Equality is of the full laws.",
+      "nonvacuity": "A single unit edge is a reduced weighted tree and its law is the point mass at the list consisting of one, so the equal-law premise is realizable.",
+      "quantifiers": "Any two finite weighted trees on possibly different finite vertex sets are included; no restriction to a particular shape or edge length alphabet is imposed.",
+      "scope_and_credit": "Lin Question 1.2 page 3 explicitly restates Evans and Lanoue Question 1.1 at arXiv 1506.01091v1 page 5. The original proposal credit is Evans and Lanoue, 2015, and the question remains open in the selected edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f7a3c5faf469f1398a7f70318f475dc4ca0ab7ef533e21d18dfe9b96e8f5fe9",
+  "repository": "lean4human/L4H-20261222-050314-969B-EvansLanoueTreeFromSubtreeLengthLaw",
+  "reviewer_operation": "site-review-A2eg4d_VNLKigyXdSAHK2dFTPxfVag_HFtLHtewGu-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Any two finite weighted trees on possibly different finite vertex sets are included; no restriction to a particular shape or edge length alphabet is imposed. The law counts all permutations of leaf vertices producing a given entire ordered list of successive subtree lengths and divides by the number of permutations. Both trees are connected acyclic, have positive edge lengths, have at least two leaves, and have no degree-two vertices. Equality is of the full laws. The affirmative answer in Lean is the existence of an adjacency-preserving vertex bijection preserving the length of each edge, exactly weighted tree isomorphism. When the trees have exactly two leaves, reducedness forces a single edge; its unique length record identifies the edge length. Different leaf counts produce disjoint list lengths. A single unit edge is a reduced weighted tree and its law is the point mass at the list consisting of one, so the equal-law premise is realizable. The exact Mathlib target compiled at trust zero with Lean 4.35.0, warnings as errors, and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Lin Question 1.2 page 3 explicitly restates Evans and Lanoue Question 1.1 at arXiv 1506.01091v1 page 5. The original proposal credit is Evans and Lanoue, 2015, and the question remains open in the selected edition.",
+  "source_digest": "1e79be261066919f6857d77e9152f6f4d1c63c6bab91338fa6154e6803d86f44",
+  "target_id": "proposition"
+}
