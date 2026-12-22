@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does L_T determine every reduced tree with positive edge lengths up to isomorphism?",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m m' : ℕ) (G : SimpleGraph (Fin m)) (G' : SimpleGraph (Fin m'))\n    (len : Sym2 (Fin m) → ℝ) (len' : Sym2 (Fin m') → ℝ),\n    IsReducedWeightedTree G len → IsReducedWeightedTree G' len' →\n      lengthLaw G len = lengthLaw G' len' → WeightedTreeIso G len G' len'",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe4244ba38df145b708b47e0fafa1a80701b3c24",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement of the affirmative answer for reduced trees on Fin m with positive real edge lengths and at least two leaves, with the law given by counting listings of the leaves.",
+      "credit": "Steven N. Evans and Daniel Lanoue posed this as Question 1.1 in 2015 and conjectured an affirmative answer. They answered it for trees with at most four leaves, for trees with edge lengths in general position, for ultrametric trees, and, with all edge lengths equal to one, for trees whose internal vertices all have the same degree, for rooted trees whose internal vertices all have the same number of children, and for caterpillars. Fangyuan Lin restates it as Question 1.2 of the selected edition, reduces it to recovering leaf attachments on a known core, settles all weighted trees with at most six leaves and several further classes, and leaves the general question open.",
+      "motivation": "A positive answer would show that the law of the random subtree lengths, observed without leaf labels, identifies a reduced weighted tree; a counterexample would give two different trees with the same law.",
+      "statement": "Let $T$ and $T'$ be finite reduced trees, that is trees with no vertex of degree two, with positive edge lengths and at least two leaves. If $L_T=L_{T'}$, are $T$ and $T'$ isomorphic by a bijection of the vertices that preserves edge lengths?",
+      "title": "Evans and Lanoue's question on recovering a weighted tree from the law of its random subtree lengths"
+    },
+    "zh": {
+      "contribution": "Lean 命题对 Fin m 上边长为正实数、至少有两片叶子的约化树陈述肯定答案，分布通过对叶子排列计数给出。",
+      "credit": "Steven N. Evans 与 Daniel Lanoue 于 2015 年以问题 1.1 提出该问题，并猜想答案是肯定的。他们对至多四片叶子的树、边长处于一般位置的树、超度量树，以及在所有边长为一时所有内部顶点度数相同的树、所有内部顶点子顶点数相同的有根树和毛毛虫树给出了肯定回答。Fangyuan Lin 在本版中将其重述为问题 1.2，把问题归结为在已知核心上还原叶子的附着情况，解决了至多六片叶子的所有加权树及若干其他类，一般情形仍未解决。",
+      "motivation": "肯定的答案将表明，在不观察叶子标号的情况下，随机子树长度的分布就能识别约化加权树；反例则给出具有相同分布的两棵不同树。",
+      "statement": "设 $T$ 与 $T'$ 是有限约化树，即没有度为二顶点的树，边长为正且至少有两片叶子。若 $L_T=L_{T'}$，$T$ 与 $T'$ 是否存在保持边长的顶点双射同构？",
+      "title": "Evans 与 Lanoue 关于由随机子树长度分布还原加权树的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-050314-969B-EvansLanoueTreeFromSubtreeLengthLaw",
+  "review_scope": {
+    "boundary_cases": "Trees with two leaves are single edges, recovered from the single value of W 2. The question concerns trees with at least two leaves; reduced trees with three or four leaves are among the cases Evans and Lanoue settled.",
+    "correspondence": {
+      "conclusion": "There is a bijection of the vertices that preserves adjacency and the length of every edge.",
+      "correspondence": "Equality of the two laws as functions on records corresponds to equality of the distributions, since each record has the probability given by the fraction of listings. Determining the tree up to isomorphism corresponds to the existence of a length-preserving isomorphism. Lengths assigned to non-edges play no role in either side.",
+      "definitions": "IsReducedWeightedTree requires a tree with no vertex of degree two, positive length on every edge and at least two leaves. lengthLaw G len x is the fraction of the leaf listings whose record of span lengths after two to n leaves equals x. WeightedTreeIso is a bijection of the vertices that preserves adjacency in both directions and the length of every edge.",
+      "hypotheses": "Two reduced trees with positive edge lengths and at least two leaves have the same law of the random subtree length sequence.",
+      "reviewer": "site-review-A2eg4d_VNLKigyXdSAHK2dFTPxfVag_HFtLHtewGu-g",
+      "scope": "All reduced trees with positive real edge lengths and at least two leaves, with no bound on the number of leaves.",
+      "source_statement": "Page 3, Section 1.1, Question 1.2: Does L_T determine every reduced tree with positive edge lengths up to isomorphism?"
+    },
+    "dependencies": "Mathlib with file-scope definitions of leaves, span lengths, leaf listings, length records and the length law of a tree on a finite vertex set, reduced weighted trees, isomorphisms of weighted trees, the subdivision of an edge and the tree of Example 1.1.",
+    "domains": "Trees on vertex sets Fin m and Fin m prime with real edge lengths; the law is a function from finite lists of reals to reals.",
+    "nonvacuity": "Reduced trees with positive edge lengths exist for every number of leaves from two upward, for example stars, and each such tree has the same law as itself, so both hypotheses can hold.",
+    "preparer": "site-publication-fe4244ba38df145b708b47e0fafa1a80701b3c24",
+    "reviewer": "site-review-A2eg4d_VNLKigyXdSAHK2dFTPxfVag_HFtLHtewGu-g",
+    "source_sha256": "1e79be261066919f6857d77e9152f6f4d1c63c6bab91338fa6154e6803d86f44",
+    "target_digest": "3927116786ff573c5bd6e4c9e6474421b88de05994ad976473d7c8c66a9a90c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven N. Evans",
+      "Daniel Lanoue"
+    ],
+    "locator": "Page 3, Section 1.1, Question 1.2",
+    "path": "README.md",
+    "prior_credit": "Steven N. Evans and Daniel Lanoue posed this as Question 1.1 in 2015 and conjectured an affirmative answer. They answered it for trees with at most four leaves, for trees with edge lengths in general position, for ultrametric trees, and, with all edge lengths equal to one, for trees whose internal vertices all have the same degree, for rooted trees whose internal vertices all have the same number of children, and for caterpillars. Fangyuan Lin restates it as Question 1.2 of the selected edition, reduces it to recovering leaf attachments on a known core, settles all weighted trees with at most six leaves and several further classes, and leaves the general question open.",
+    "revision": "fe4244ba38df145b708b47e0fafa1a80701b3c24",
+    "sha256": "1e79be261066919f6857d77e9152f6f4d1c63c6bab91338fa6154e6803d86f44"
+  },
+  "source_digest": "1e79be261066919f6857d77e9152f6f4d1c63c6bab91338fa6154e6803d86f44",
+  "sources": {
+    "README.md": {
+      "sha256": "1e79be261066919f6857d77e9152f6f4d1c63c6bab91338fa6154e6803d86f44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical\n\n/-- The leaves of a graph on `Fin m`: the vertices with exactly one neighbour. -/\nnoncomputable def leafSet {m : ℕ} (G : SimpleGraph (Fin m)) : Finset (Fin m) :=\n  Finset.univ.filter fun v => (G.neighborSet v).ncard = 1\n\n/-- The span length of a vertex set `A`: the total length of the edges `e` of `G` such that\n`A` meets both components of `G` with `e` deleted, that is, the length of the smallest\nsubtree containing `A`. It is zero when `A` has at most one vertex. -/\nnoncomputable def spanLength {m : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (A : Finset (Fin m)) : ℝ :=\n  ∑ e ∈ Finset.univ.filter (fun e : Sym2 (Fin m) =>\n      e ∈ G.edgeSet ∧ ∃ a ∈ A, ∃ b ∈ A, ¬ (G.deleteEdges {e}).Reachable a b), len e\n\n/-- `W k` for a listing `f` of the leaves: the span length of the first `k` listed leaves. -/\nnoncomputable def spanAfter {m n : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (f : Fin n → Fin m) (k : ℕ) : ℝ :=\n  spanLength G len ((Finset.univ.filter fun i : Fin n => i.val < k).image f)\n\n/-- The record `(W 2, ..., W n)` of a listing `f` of the `n` leaves, as a list of length `n - 1`. -/\nnoncomputable def lengthRecord {m n : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (f : Fin n → Fin m) : List ℝ :=\n  List.ofFn fun j : Fin (n - 1) => spanAfter G len f (j.val + 2)\n\n/-- The listings of the leaves in some order: the injective maps from `Fin n` to the leaves,\nwhere `n` is the number of leaves. -/\nnoncomputable def leafListings {m : ℕ} (G : SimpleGraph (Fin m)) :\n    Finset (Fin (leafSet G).card → Fin m) :=\n  Finset.univ.filter fun f => Function.Injective f ∧ ∀ i, f i ∈ leafSet G\n\n/-- The length law: the probability that a uniformly random listing of the leaves produces\nthe record `x`. This is the joint distribution of `(W 2, ..., W n)`. -/\nnoncomputable def lengthLaw {m : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (x : List ℝ) : ℝ :=\n  (((leafListings G).filter fun f => lengthRecord G len f = x).card : ℝ) /\n    ((leafListings G).card : ℝ)\n\n/-- A reduced tree with positive edge lengths and at least two leaves: a tree with no vertex\nof degree two, every edge of positive length. -/\ndef IsReducedWeightedTree {m : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ) : Prop :=\n  G.IsTree ∧ (∀ v, (G.neighborSet v).ncard ≠ 2) ∧ (∀ e ∈ G.edgeSet, 0 < len e) ∧\n    2 ≤ (leafSet G).card\n\n/-- An isomorphism of weighted trees: a bijection of the vertices that preserves adjacency in\nboth directions and the length of every edge. -/\ndef WeightedTreeIso {m m' : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (G' : SimpleGraph (Fin m')) (len' : Sym2 (Fin m') → ℝ) : Prop :=\n  ∃ φ : Fin m ≃ Fin m', (∀ u v, G'.Adj (φ u) (φ v) ↔ G.Adj u v) ∧\n    ∀ u v, G.Adj u v → len' s(φ u, φ v) = len s(u, v)\n\n/-- Question 1.2 of the selected edition (Question 1.1 of Evans and Lanoue): the length law\ndetermines every reduced tree with positive edge lengths up to isomorphism. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m m' : ℕ) (G : SimpleGraph (Fin m)) (G' : SimpleGraph (Fin m'))\n    (len : Sym2 (Fin m) → ℝ) (len' : Sym2 (Fin m') → ℝ),\n    IsReducedWeightedTree G len → IsReducedWeightedTree G' len' →\n      lengthLaw G len = lengthLaw G' len' → WeightedTreeIso G len G' len'\n",
+    "state": "preparing",
+    "target_digest": "3927116786ff573c5bd6e4c9e6474421b88de05994ad976473d7c8c66a9a90c9"
+  },
+  "target_id": "proposition"
+}
