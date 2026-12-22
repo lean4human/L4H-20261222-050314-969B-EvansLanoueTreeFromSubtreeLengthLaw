@@ -9,5 +9,34 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-050314-969B-EvansLanoueTreeFromSubtreeLengthLaw",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3927116786ff573c5bd6e4c9e6474421b88de05994ad976473d7c8c66a9a90c9",
+      "source": {
+        "revision": "fe4244ba38df145b708b47e0fafa1a80701b3c24",
+        "path": "README.md",
+        "sha256": "1e79be261066919f6857d77e9152f6f4d1c63c6bab91338fa6154e6803d86f44",
+        "authors": [
+          "Steven N. Evans",
+          "Daniel Lanoue"
+        ],
+        "locator": "Page 3, Section 1.1, Question 1.2",
+        "prior_credit": "Steven N. Evans and Daniel Lanoue posed this as Question 1.1 in 2015 and conjectured an affirmative answer. They answered it for trees with at most four leaves, for trees with edge lengths in general position, for ultrametric trees, and, with all edge lengths equal to one, for trees whose internal vertices all have the same degree, for rooted trees whose internal vertices all have the same number of children, and for caterpillars. Fangyuan Lin restates it as Question 1.2 of the selected edition, reduces it to recovering leaf attachments on a known core, settles all weighted trees with at most six leaves and several further classes, and leaves the general question open."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $T$ and $T'$ be finite reduced trees, that is trees with no vertex of degree two, with positive edge lengths and at least two leaves. If $L_T=L_{T'}$, are $T$ and $T'$ isomorphic by a bijection of the vertices that preserves edge lengths?",
+          "title": "Evans and Lanoue's question on recovering a weighted tree from the law of its random subtree lengths",
+          "value": "A positive answer would show that the law of the random subtree lengths, observed without leaf labels, identifies a reduced weighted tree; a counterexample would give two different trees with the same law."
+        },
+        "zh": {
+          "statement": "设 $T$ 与 $T'$ 是有限约化树，即没有度为二顶点的树，边长为正且至少有两片叶子。若 $L_T=L_{T'}$，$T$ 与 $T'$ 是否存在保持边长的顶点双射同构？",
+          "title": "Evans 与 Lanoue 关于由随机子树长度分布还原加权树的问题",
+          "value": "肯定的答案将表明，在不观察叶子标号的情况下，随机子树长度的分布就能识别约化加权树；反例则给出具有相同分布的两棵不同树。"
+        }
+      }
+    }
+  }
 }
